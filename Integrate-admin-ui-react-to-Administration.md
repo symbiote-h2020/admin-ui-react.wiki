@@ -10,10 +10,14 @@ You might also need to specify the following:
 npm config set strict-ssl false
 npm config set registry http://registry.npmjs.org/
 ```
+## Install dependencies
+```
+rm package-lock.json
+npm install
+```
 
 ## Compile and start the admin-ui-react in standalone mode
 ```
-npm install
 npm start
 ```
 By doing so, you can also make sure that the code compiles correctly
@@ -32,7 +36,8 @@ The output can be found in the build directory
   * service-worker.js
   * favicon.ico
 * Replace the _src/main/resources/templates/index.html_ with the newly created file from the build directory of the admin-ui-react
-* You have to replace all instances of _static/media_ in the project with _administration/static/media_. For example, this can be done in Intellij by using the shortcut _CTRL + SHIFT + R_
+* Fix the indentation in the index.html file to avoid any problems with thymeleaf
+* You have to replace all instances of _static/media_ in the _**whole Administration project**_ with _administration/static/media_. For example, this can be done in Intellij by using the shortcut _CTRL + SHIFT + R_
 * Start the administration and go to http://localhost:8080/administration to make sure that the UI is presented correctly
   
 
