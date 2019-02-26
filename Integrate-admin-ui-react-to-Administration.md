@@ -38,6 +38,30 @@ The output can be found in the build directory
 * Replace the _src/main/resources/templates/index.html_ with the newly created file from the build directory of the admin-ui-react
 * Fix the indentation in the index.html file to avoid any problems with thymeleaf
 * You have to replace all instances of _static/media_ in the _**whole Administration project**_ with _administration/static/media_. For example, this can be done in Intellij by using the shortcut _CTRL + SHIFT + R_
-* Start the administration and go to http://localhost:8080/administration to make sure that the UI is presented correctly
+* Start the administration in test mode and go to http://localhost:8080/administration to make sure that the UI is presented correctly. To do that you can add the following _**bootstrap.properties**_ in the top level of the Administration project folder:
+```
+logging.level.eu.h2020.symbiote=DEBUG
+
+symbIoTe.aam.integration=false
+
+# Gmail settings
+symbiote.core.administration.email.verification=true
+symbiote.core.administration.email.userEmail=<FILL ME>
+symbiote.core.administration.email.clientId=<FILL ME>
+symbiote.core.administration.email.clientSecret=<FILL ME>
+symbiote.core.administration.email.accessToken=<FILL ME>
+symbiote.core.administration.email.refreshToken=<FILL ME>
+symbiote.core.administration.email.applicationName=<FILL ME>
+
+spring.cloud.config.enabled=false
+eureka.client.enabled=false
+spring.sleuth.enabled=false
+
+symbiote.core.git.repos.base.path=#{systemProperties['user.dir']}
+symbiote.core.cloudconfig.git.path=${symbiote.core.git.repos.base.path}/CloudConfigProperties
+symbiote.core.enablerconfig.git.path=${symbiote.core.git.repos.base.path}/EnablerConfigProperties
+symbiote.core.cloudconfig.repo.url=https://github.com/symbiote-h2020/CloudConfigProperties.git
+symbiote.core.enablerconfig.repo.url=https://github.com/symbiote-h2020/EnablerConfigProperties.git
+```
   
 
