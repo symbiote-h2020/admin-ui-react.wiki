@@ -13,6 +13,7 @@ npm config set registry http://registry.npmjs.org/
 
 ## Compile and start the admin-ui-react in standalone mode
 ```
+npm install
 npm start
 ```
 By doing so, you can also make sure that the code compiles correctly
